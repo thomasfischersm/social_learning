@@ -71,9 +71,9 @@ public class OpenAiClientImpl implements OpenAiClient {
 
         // 4) Extract the single reply (content() returns Optional<String>)
         String text = response
-                .choices()
-                .get(0)
-                .message()
+                .choicesOrThrow()
+                .getFirst()
+                .messageOrThrow()
                 .content()
                 .orElse("");
 
@@ -82,9 +82,9 @@ public class OpenAiClientImpl implements OpenAiClient {
         Optional<CompletionUsage> usageOpt = response.usage();
         if (usageOpt.isPresent()) {
             ObjectNode node = MAPPER.createObjectNode();
-            node.put("prompt_tokens", usageOpt.get().promptTokens());
-            node.put("completion_tokens", usageOpt.get().completionTokens());
-            node.put("total_tokens", usageOpt.get().totalTokens());
+            node.put("prompt_tokens", usageOpt.get().promptTokensOrThrow());
+            node.put("completion_tokens", usageOpt.get().completionTokensOrThrow());
+            node.put("total_tokens", usageOpt.get().totalTokensOrThrow());
             usageJson = node;
         }
 

@@ -43,9 +43,9 @@ public class OpenAiService {
                 .completions()
                 .create(params);
 
-        return result.choices()
-                .get(0)
-                .message()
+        return result.choicesOrThrow()
+                .getFirst()
+                .messageOrThrow()
                 .content()
                 .orElseThrow(() -> new RuntimeException("OpenAI returned empty content"));
     }
@@ -90,9 +90,9 @@ public class OpenAiService {
                 .completions()
                 .create(b.build());
 
-        return result.choices()
-                .get(0)
-                .message()
+        return result.choicesOrThrow()
+                .getFirst()
+                .messageOrThrow()
                 .content()
                 .orElseThrow(() -> new RuntimeException("OpenAI returned empty content"));
     }

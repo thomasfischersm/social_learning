@@ -1,8 +1,8 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.4.5'
+    id 'org.springframework.boot' version '3.5.16'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'com.github.ben-manes.versions' version '0.52.0'
+    id 'io.github.ben-manes.versions' version '0.67.0'
 }
 
 group = 'com.playposse.learninglab.server'
@@ -24,25 +24,25 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     // Google Cloud Secret Manager client
-    implementation 'com.google.cloud:google-cloud-secretmanager:2.61.0'
+    implementation 'com.google.cloud:google-cloud-secretmanager:2.106.0'
 
     // (Optional) For logging
-    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'org.slf4j:slf4j-api'
 
     // (Optional) For cleaner JSON handling if needed later
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.19.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
 
-    implementation 'com.squareup.okhttp3:okhttp:5.0.0-alpha.14'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
 
-    implementation 'com.google.firebase:firebase-admin:9.4.3'
+    implementation 'com.google.firebase:firebase-admin:9.12.0'
 
-    implementation("com.openai:openai-java:3.1.2")
+    implementation 'com.openai:openai-java:5.12.1'
 
 
-    testImplementation "org.junit.jupiter:junit-jupiter:5.9.2"
+    testImplementation "org.junit.jupiter:junit-jupiter"
 
     // Mockito for stubs & spies
-    testImplementation "org.mockito:mockito-core:4.+"
+    testImplementation "org.mockito:mockito-core"
 
     // (Optional) Jackson for JSON assertions
     testImplementation "com.fasterxml.jackson.core:jackson-databind:2.15.2"
