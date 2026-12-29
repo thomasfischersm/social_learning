@@ -1,6 +1,7 @@
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
 import { logger } from 'firebase-functions';
-import { admin, db } from './firebase';
+import { db } from './firebase';
+import { FieldValue } from 'firebase-admin/firestore';
 
 /**
  * Trigger: When a document is written in the PracticeRecords collection.
@@ -36,7 +37,7 @@ export const updateUserLastLessonTimestamp = onDocumentCreated(
       return;
     }
 
-    const ts = admin.firestore.FieldValue.serverTimestamp();
+    const ts = FieldValue.serverTimestamp();
 
     // Helper to look up a user doc by its `uid` field and update it
     async function updateLastActivityField(authUid: string) {

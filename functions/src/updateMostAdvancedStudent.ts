@@ -1,5 +1,6 @@
 import { onDocumentUpdated } from "firebase-functions/v2/firestore";
-import { admin, db } from './firebase';
+import { db } from './firebase';
+import { DocumentReference, FieldValue } from 'firebase-admin/firestore';
 
 
 
@@ -34,8 +35,8 @@ export const updateMostAdvancedStudent = onDocumentUpdated(
     // Only look at entries whose proficiency actually changed
     const changed = afterProfs.filter((cp: any) => {
       const prev = beforeProfs.find((b: any) =>
-        (b.courseId as admin.firestore.DocumentReference).id ===
-        (cp.courseId as admin.firestore.DocumentReference).id
+        (b.courseId as DocumentReference).id ===
+        (cp.courseId as DocumentReference).id
       );
       return !prev || prev.proficiency !== cp.proficiency;
     });
@@ -46,7 +47,7 @@ export const updateMostAdvancedStudent = onDocumentUpdated(
     // For each changed course proficiency, update analytics—unless it's the instructor
     await Promise.all(
       changed.map(async (cp: any) => {
-        const courseRef = cp.courseId as admin.firestore.DocumentReference;
+        const courseRef = cp.courseId as DocumentReference;
         const prof = typeof cp.proficiency === "number" ? cp.proficiency : 0;
 
         // Fetch the course doc to get creatorId (which holds the instructor’s UID)
@@ -74,7 +75,7 @@ export const updateMostAdvancedStudent = onDocumentUpdated(
             {
               topStudentId: userId,
               topProficiency: prof,
-              topTimestamp: admin.firestore.FieldValue.serverTimestamp(),
+              topTimestamp: FieldValue.serverTimestamp(),
             },
             { merge: true }
           );

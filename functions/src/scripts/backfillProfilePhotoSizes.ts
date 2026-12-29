@@ -1,12 +1,6 @@
-import * as admin from 'firebase-admin';
+import { db, storage } from '../firebase';
 import sharp from 'sharp';
 
-if (!admin.apps.length) {
-  admin.initializeApp();
-}
-
-const db = admin.firestore();
-const storage = admin.storage();
 
 const THUMBNAIL_SIZE = 320;
 const TINY_SIZE = 80;

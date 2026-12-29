@@ -1,6 +1,7 @@
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
 import { logger } from 'firebase-functions';
-import { admin, db } from './firebase';
+import { db } from './firebase';
+import { DocumentReference } from 'firebase-admin/firestore';
 
 /**
  * Trigger: When a skill assessment document is created.
@@ -22,7 +23,7 @@ export const updateUserSkillAssessment = onDocumentCreated(
     }
 
     const { courseId, studentUid, dimensions } = assessment as {
-      courseId?: admin.firestore.DocumentReference;
+      courseId?: DocumentReference;
       studentUid?: string;
       dimensions?: any[];
     };
@@ -62,7 +63,7 @@ export const updateUserSkillAssessment = onDocumentCreated(
     };
 
     const idx = existing.findIndex((c: any) =>
-      (c.courseId as admin.firestore.DocumentReference).id === courseId.id
+      (c.courseId as DocumentReference).id === courseId.id
     );
 
     if (idx >= 0) {
